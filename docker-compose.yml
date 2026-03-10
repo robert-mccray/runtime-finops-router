@@ -1,0 +1,33 @@
+version: '3.8'
+services:
+  # Mock AWS Instance
+  aws-region:
+    build: .
+    command: python services/cloud_aws.py
+    ports:
+      - "8001:8001"
+
+  # Mock Azure Instance
+  azure-region:
+    build: .
+    command: python services/cloud_azure.py
+    ports:
+      - "8002:8002"
+
+  # The Pricing API (Simulates Spot Instance Fluctuations)
+  market-provider:
+    build: .
+    command: python services/market_api.py
+    ports:
+      - "8003:8003"
+
+  # The Intelligent Router
+  finops-router:
+    build: .
+    command: python app/router.py
+    ports:
+      - "8000:8000"
+    depends_on:
+      - aws-region
+      - azure-region
+      - market-provider
