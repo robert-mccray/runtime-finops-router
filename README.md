@@ -1,3 +1,5 @@
+# 🔀 AI-Driven Runtime FinOps Router
+
 Traditional FinOps is reactive—it relies on dashboards showing last month's cloud waste. This project introduces **Predictive Runtime FinOps**, an intelligent Layer-7 API Gateway that dynamically shifts multi-cloud traffic in real-time based on fluctuating spot-instance pricing and network telemetry.
 
 ![System Architecture Diagram](./architecture-diagram.png)
